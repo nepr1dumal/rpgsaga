@@ -1,4 +1,4 @@
 interface ISpellCaster
 {
-    bool CastSpell(Spell spell, Hero target);
+    int? CastSpell(Spell spell, Hero target);
 }

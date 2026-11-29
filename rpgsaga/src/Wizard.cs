@@ -1,37 +1,34 @@
 class Wizard : Hero, ISpellCaster
 {
+    public int MaxMana { get; private set; }
+    public int Mana { get; private set; }
 
-    public int MaxMana {get; private set;}
-    public int Mana {get; private set;}
     private List<Spell> Spells { get; } = new();
+
     public Wizard(string name) : base(100, name, 15, 0.05)
     {
         MaxMana = 100;
-        Mana = 100;
+        Mana = MaxMana;
+
         Spells.Add(new Spell("Magic Arrow", 30, 20));
         Spells.Add(new Spell("FireBall", 50, 40));
         Spells.Add(new Spell("Sun Strike", 75, 65));
     }
 
-    public override void Attack(Hero target)
+    public override string Attack(Hero target)
     {
-        while (true)
-        {
         Mana = Math.Min(Mana + 20, MaxMana);
         Spell? spell = SelectSpell();
         if (spell == null)
         {
-            base.Attack(target);
-            return;
+            return base.Attack(target);
         }
-        else
+        int? damage = CastSpell(spell, target);
+        if (damage == null)
         {
-            if (CastSpell(spell, target))
-            {
-                return;
-            }
+            return base.Attack(target);
         }
-        }
+        return $"{Name} -> {target.Name} | {spell.Name} | {damage} | HP: {target.Hp}/{target.MaxHp}";
     }
 
     private Spell? SelectSpell()
@@ -41,7 +38,7 @@ class Wizard : Hero, ISpellCaster
         {
             if (Mana >= spell.Cost)
             {
-            availableSpells.Add(spell);
+                availableSpells.Add(spell);
             }
         }
         int chance = Random.Shared.Next(availableSpells.Count + 1);
@@ -49,26 +46,28 @@ class Wizard : Hero, ISpellCaster
         {
             return null;
         }
-        else
-        {
-            return availableSpells[chance];
-        }
+        return availableSpells[chance];
     }
 
-    public bool CastSpell(Spell spell, Hero target)
+    public int? CastSpell(Spell spell, Hero target)
     {
         if (Mana >= spell.Cost && Spells.Contains(spell))
         {
-            target.TakeDamage(spell.Damage);
             Mana -= spell.Cost;
-            return true;
+            return target.TakeDamage(target.ReceiveAttack(spell.Damage));
         }
-        return false;
+
+        return null;
     }
 
     public override void Refresh()
     {
         base.Refresh();
         Mana = MaxMana;
+    }
+
+    public override string ToString()
+    {
+        return base.ToString() + $" | Mana: {Mana}/{MaxMana}";
     }
 }

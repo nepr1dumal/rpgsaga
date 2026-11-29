@@ -4,16 +4,16 @@ class Knight : Hero
     {
     }
 
-    public override void Attack(Hero target)
+    public override string Attack(Hero target)
     {
         int chance = Random.Shared.Next(5);
+
         if (chance == 4)
         {
-            target.TakeDamage(HeavyAttack());
-        } else
-        {
-            base.Attack(target);
+            return $"{Name} -> {target.Name} | Сокрушительный удар | {target.TakeDamage(target.ReceiveAttack(HeavyAttack()))} | HP:{target.Hp}/{target.MaxHp}";
         }
+
+        return base.Attack(target);
     }
 
     private int HeavyAttack()
