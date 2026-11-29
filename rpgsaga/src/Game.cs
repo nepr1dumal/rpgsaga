@@ -12,6 +12,10 @@ class Game
         foreach (Hero hero in HeroesAvailable)
             {
             hero.Refresh();
+            if (number == 1)
+                {
+                    Console.WriteLine(hero);
+                }
             }
         Console.WriteLine($"===== Раунд {number} =====\nВошло на ринг: {HeroesAvailable.Count}");
         Round round = new(HeroesAvailable);
@@ -20,7 +24,13 @@ class Game
         number++;
         if (HeroesAvailable.Count > 1)
             {
-                Console.WriteLine($"В следующий раунд прошли: {HeroesAvailable.Count}");
+                List<string> names = new();
+                foreach (Hero hero in HeroesAvailable)
+                {
+                    names.Add(hero.Name);
+                }
+                Console.WriteLine($"В следующий раунд прошли: {HeroesAvailable.Count}\nСписок: {string.Join(", ", names)}");
+
             }
         }
         if (HeroesAvailable.Count == 1)

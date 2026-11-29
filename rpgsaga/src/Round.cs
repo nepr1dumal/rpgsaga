@@ -36,7 +36,7 @@ class Round
 
         duels.Add(new Duel(first, second));
         }
-        Console.WriteLine($"Создано {duels.Count} дуэлей");
+        Console.WriteLine($"Создано {duels.Count} дуэлей:");
         return duels;
     }
 
@@ -44,11 +44,14 @@ class Round
     {
         if (!Finish)
         {
+            int number = 1;
             if (Duels.Count != 0)
             {
                 foreach (Duel duel in Duels)
                 {
+                Console.WriteLine($"Дуэль {number}: {duel}");
                 Hero? winner = duel.Fight();
+                Console.WriteLine(string.Join("\n", duel.BattleLog));
                 if (winner != null)
                 {
                 Winners.Add(winner);
@@ -56,6 +59,7 @@ class Round
                 {
                 Console.WriteLine("Оба героя мертвы, ошибочная дуэль");
                 }
+                number++;
                 }
             }
         }

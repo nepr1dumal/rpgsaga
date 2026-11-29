@@ -1,6 +1,6 @@
 abstract class Hero {
     
-    public string Name {get; private set;}
+    public string Name { get; }
     public int Hp {get; private set;}
     public int MaxHp {get; private set;}
     public int Damage {get; private set;}
@@ -18,22 +18,34 @@ abstract class Hero {
 
     public bool IsAlive() => Hp > 0;
 
-    public virtual void Attack(Hero target)
+    public virtual string Attack(Hero target)
     {
-        target.TakeDamage(Damage);
+        return $"{Name} -> {target.Name} | Обычная атака | {target.TakeDamage(target.ReceiveAttack(Damage))} | HP: {target.Hp}/{target.MaxHp}";
     }
 
-    public virtual void TakeDamage(int damage)
+    public int TakeDamage(int damage)
     {
         if (damage > 0)
         {
             int finalDamage = Math.Max((int)(damage * (1 - DefencePoint)), 1);
             Hp = Math.Max(Hp - finalDamage, 0);
+            return finalDamage;
         }
+        return 0;
     }
 
     public virtual void Refresh()
     {
         Hp = MaxHp;
+    }
+
+    public override string ToString()
+    {
+        return $"{GetType().Name} {Name} | HP: {Hp}/{MaxHp} | Damage: {Damage} | Defence: {(int)(DefencePoint * 100)}%";
+    }
+
+    public virtual int ReceiveAttack(int damage)
+    {
+        return damage;
     }
 }

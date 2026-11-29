@@ -2,6 +2,8 @@ class Duel
 {
     public Hero First { get; private set; }
     public Hero Second { get; private set; }
+
+    public List<String> BattleLog {get;} = new();
     public Duel(Hero first, Hero second)
     {
         First = first;
@@ -17,27 +19,31 @@ class Duel
                 switch (Random.Shared.Next(2))
                 {
                     case 0:
-                    First.Attack(Second);
+                    BattleLog.Add(First.Attack(Second));
                     if (Second.IsAlive())
                         {
-                            Second.Attack(First);
+                            BattleLog.Add(Second.Attack(First));
                         }
                     break;
                     case 1:
-                    Second.Attack(First);
+                    BattleLog.Add(Second.Attack(First));
                     if (First.IsAlive())
                         {
-                            First.Attack(Second);
+                            BattleLog.Add(First.Attack(Second));
                         }
                     break;
                 }
             }
             if (First.IsAlive())
             {
+                BattleLog.Add($"{Second.Name} повержен!");
+                BattleLog.Add("");
                 return First;
             }
             else
             {
+                BattleLog.Add($"{First.Name} повержен!");
+                BattleLog.Add("");
                 return Second;
             }
         } else if (First.IsAlive())
@@ -50,5 +56,10 @@ class Duel
         {
             return null;
         }
+    }
+
+    public override string ToString()
+    {
+        return $"{First.GetType()} {First.Name} vs {Second.GetType()} {Second.Name}";
     }
 }
