@@ -2,6 +2,7 @@ class Game
 {
 
     public List<Hero> HeroesAvailable {get; private set;} = new List<Hero>();
+    public Dictionary<Hero, HeroStatistic> Statistics {get; private set;} = new();
     public void Run()
     {
         Console.WriteLine("RPGSaga succecfully started!");
@@ -19,7 +20,18 @@ class Game
             }
         Console.WriteLine($"===== Раунд {number} =====\nВошло на ринг: {HeroesAvailable.Count}");
         Round round = new(HeroesAvailable);
-        List<Hero> winners = round.Play();
+        (List<Hero> winners, Dictionary<Hero, HeroStatistic> statistic) = round.Play();
+        foreach (KeyValuePair<Hero, HeroStatistic> stats in statistic)
+            {
+                if (stats.Value.Losses == 1)
+                {
+                    Statistics[stats.Key].PlusLoss();
+                }
+                else if (stats.Value.Wins == 1)
+                {
+                    Statistics[stats.Key].PlusWin();
+                }
+            }
         HeroesAvailable = winners;
         number++;
         if (HeroesAvailable.Count > 1)
@@ -41,6 +53,26 @@ class Game
         {
             Console.WriteLine($"Все герои сражались стойко и погибли доказав свою упертость и силу воли. Победителей нет.");
         }
+        Console.WriteLine("======================\nСтатистика турнира:");
+        var sortedStatistic = Statistics.OrderByDescending(pair => pair.Value.Wins);
+        var topThree = sortedStatistic.Take(3);
+        foreach (KeyValuePair<Hero, HeroStatistic> pair in sortedStatistic)
+        {
+            Console.WriteLine($"{pair.Key.Name} | Победы: {pair.Value.Wins} | Поражения: {pair.Value.Losses} | Дуэлей: {pair.Value.Duels}");
+        }
+        Console.WriteLine("======================\nТоп 3:");
+        foreach (KeyValuePair<Hero, HeroStatistic> pair in topThree)
+        {
+            Console.WriteLine($"{pair.Key.Name}: {pair.Value.Wins} побед");
+        }
+        var totalDuels = sortedStatistic.Select(pair => pair.Value.Duels).Sum() / 2;
+        Console.WriteLine($"======================\nВсего сыграно дуэлей: {totalDuels}");
+        var outsiders = sortedStatistic.Where(pair => pair.Value.Wins == 0).Select(pair => pair.Key.Name).ToList();
+        Console.WriteLine($"======================\nАутсайдеры:");
+        foreach (string name in outsiders)
+        {
+            Console.WriteLine(name);
+        }
     }
 
     private void Populate()
@@ -50,15 +82,28 @@ class Game
             int typeOfHero = Random.Shared.Next(3);
             switch (typeOfHero)
             {
-                case 0:
-                HeroesAvailable.Add(new Knight($"Knight {i}"));
+                case 0: {
+                Knight knight = new ($"Knight {i}");
+                HeroStatistic statistic = new();
+                HeroesAvailable.Add(knight);
+                Statistics.Add(knight, statistic);
                 break;
-                case 1:
-                HeroesAvailable.Add(new Archer($"Archer {i}"));
+                }
+                case 1: {
+                Archer archer = new ($"Archer {i}");
+                HeroStatistic statistic = new();
+                HeroesAvailable.Add(archer);
+                Statistics.Add(archer, statistic);
                 break;
+                }
                 case 2:
-                HeroesAvailable.Add(new Wizard($"Wizard {i}"));
+                {
+                Wizard wizard = new ($"Wizard {i}");
+                HeroStatistic statistic = new();
+                HeroesAvailable.Add(wizard);
+                Statistics.Add(wizard, statistic);
                 break;
+                }
             }
         }
         Console.WriteLine($"Успешно создано героев: {HeroesAvailable.Count}");

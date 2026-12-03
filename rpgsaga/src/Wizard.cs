@@ -34,13 +34,7 @@ class Wizard : Hero, ISpellCaster
     private Spell? SelectSpell()
     {
         List<Spell> availableSpells = new();
-        foreach (Spell spell in Spells)
-        {
-            if (Mana >= spell.Cost)
-            {
-                availableSpells.Add(spell);
-            }
-        }
+        availableSpells = Spells.Where(spell => spell.Cost <= Mana).ToList();
         int chance = Random.Shared.Next(availableSpells.Count + 1);
         if (chance == availableSpells.Count)
         {

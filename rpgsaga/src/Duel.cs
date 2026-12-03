@@ -1,16 +1,16 @@
-class Duel
+class Duel<T> where T : Hero
 {
-    public Hero First { get; private set; }
-    public Hero Second { get; private set; }
+    public T First { get; private set; }
+    public T Second { get; private set; }
 
     public List<String> BattleLog {get;} = new();
-    public Duel(Hero first, Hero second)
+    public Duel(T first, T second)
     {
         First = first;
         Second = second;
     }
 
-    public Hero? Fight()
+    public T? Fight()
     {
         if (First.IsAlive() && Second.IsAlive())
         {
