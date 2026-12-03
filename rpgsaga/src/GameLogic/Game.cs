@@ -1,5 +1,15 @@
 class Game
 {
+    private readonly Random _random;
+
+    public Game() : this(Random.Shared)
+    {
+    }
+
+    internal Game(Random random)
+    {
+        _random = random;
+    }
 
     public List<Hero> HeroesAvailable {get; private set;} = new List<Hero>();
     public Dictionary<Hero, HeroStatistic> Statistics {get; private set;} = new();
@@ -19,7 +29,7 @@ class Game
                 }
             }
         Console.WriteLine($"===== Раунд {number} =====\nВошло на ринг: {HeroesAvailable.Count}");
-        Round round = new(HeroesAvailable);
+        Round round = new(HeroesAvailable, _random);
         (List<Hero> winners, Dictionary<Hero, HeroStatistic> statistic) = round.Play();
         foreach (KeyValuePair<Hero, HeroStatistic> stats in statistic)
             {
@@ -79,18 +89,18 @@ class Game
     {
         for (int i = 1; i <= 16; i++)
         {
-            int typeOfHero = Random.Shared.Next(3);
+            int typeOfHero = _random.Next(3);
             switch (typeOfHero)
             {
                 case 0: {
-                Knight knight = new ($"Knight {i}");
+                Knight knight = new ($"Knight {i}", _random);
                 HeroStatistic statistic = new();
                 HeroesAvailable.Add(knight);
                 Statistics.Add(knight, statistic);
                 break;
                 }
                 case 1: {
-                Archer archer = new ($"Archer {i}");
+                Archer archer = new ($"Archer {i}", _random);
                 HeroStatistic statistic = new();
                 HeroesAvailable.Add(archer);
                 Statistics.Add(archer, statistic);
@@ -98,7 +108,7 @@ class Game
                 }
                 case 2:
                 {
-                Wizard wizard = new ($"Wizard {i}");
+                Wizard wizard = new ($"Wizard {i}", _random);
                 HeroStatistic statistic = new();
                 HeroesAvailable.Add(wizard);
                 Statistics.Add(wizard, statistic);

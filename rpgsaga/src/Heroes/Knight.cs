@@ -1,12 +1,19 @@
 class Knight : Hero
 {
-    public Knight(string name) : base(140, name, 25, 0.2)
+    private readonly Random _random;
+
+    public Knight(string name) : this(name, Random.Shared)
     {
+    }
+
+    internal Knight(string name, Random random) : base(140, name, 25, 0.2)
+    {
+        _random = random;
     }
 
     public override string Attack(Hero target)
     {
-        int chance = Random.Shared.Next(5);
+        int chance = _random.Next(5);
 
         if (chance == 4)
         {

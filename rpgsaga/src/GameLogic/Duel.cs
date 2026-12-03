@@ -1,11 +1,17 @@
 class Duel<T> where T : Hero
 {
+    private readonly Random _random;
     public T First { get; private set; }
     public T Second { get; private set; }
 
     public List<String> BattleLog {get;} = new();
-    public Duel(T first, T second)
+    public Duel(T first, T second) : this(first, second, Random.Shared)
     {
+    }
+
+    internal Duel(T first, T second, Random random)
+    {
+        _random = random;
         First = first;
         Second = second;
     }
@@ -16,7 +22,7 @@ class Duel<T> where T : Hero
         {
             while (First.IsAlive() && Second.IsAlive())
             {
-                switch (Random.Shared.Next(2))
+                switch (_random.Next(2))
                 {
                     case 0:
                     BattleLog.Add(First.Attack(Second));

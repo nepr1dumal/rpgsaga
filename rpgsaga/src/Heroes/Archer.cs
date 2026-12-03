@@ -1,9 +1,15 @@
 class Archer : Hero, IEvasive
 {
+    private readonly Random _random;
     public double ChanceOfEvasion { get; private set; }
 
-    public Archer(string name) : base(110, name, 10, 0.1)
+    public Archer(string name) : this(name, Random.Shared)
     {
+    }
+
+    internal Archer(string name, Random random) : base(110, name, 10, 0.1)
+    {
+        _random = random;
         ChanceOfEvasion = 0.15;
     }
 
@@ -18,7 +24,7 @@ class Archer : Hero, IEvasive
         int totalDamage = 0;
         for (int i = 0; i < 3 && target.IsAlive(); i++)
         {
-            int chance = Random.Shared.Next(3);
+            int chance = _random.Next(3);
             if (chance == 2)
             {
                 int damage = target.TakeDamage(target.ReceiveAttack(CriticalHit()));
@@ -38,7 +44,7 @@ class Archer : Hero, IEvasive
 
     public bool Dodge()
     {
-        double chance = Random.Shared.NextDouble();
+        double chance = _random.NextDouble();
 
         return chance < ChanceOfEvasion;
     }
