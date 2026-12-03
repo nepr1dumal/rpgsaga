@@ -1,12 +1,18 @@
 class Wizard : Hero, ISpellCaster
 {
+    private readonly Random _random;
     public int MaxMana { get; private set; }
     public int Mana { get; private set; }
 
     private List<Spell> Spells { get; } = new();
 
-    public Wizard(string name) : base(100, name, 15, 0.05)
+    public Wizard(string name) : this(name, Random.Shared)
     {
+    }
+
+    internal Wizard(string name, Random random) : base(100, name, 15, 0.05)
+    {
+        _random = random;
         MaxMana = 100;
         Mana = MaxMana;
 
@@ -35,7 +41,7 @@ class Wizard : Hero, ISpellCaster
     {
         List<Spell> availableSpells = new();
         availableSpells = Spells.Where(spell => spell.Cost <= Mana).ToList();
-        int chance = Random.Shared.Next(availableSpells.Count + 1);
+        int chance = _random.Next(availableSpells.Count + 1);
         if (chance == availableSpells.Count)
         {
             return null;

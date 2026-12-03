@@ -1,5 +1,6 @@
 class Round
 {
+    private readonly Random _random;
     public List<Hero> Heroes { get; private set; } = new();
     public List<Duel<Hero>> Duels { get; private set; } = new();
     public List<Hero> Winners { get; private set; } = new();
@@ -7,8 +8,13 @@ class Round
     private readonly Dictionary<Hero, HeroStatistic> _statistic = new();
     public bool Finish { get; private set; }
 
-    public Round(List<Hero> heroes)
+    public Round(List<Hero> heroes) : this(heroes, Random.Shared)
     {
+    }
+
+    internal Round(List<Hero> heroes, Random random)
+    {
+        _random = random;
         Heroes = heroes.ToHashSet().ToList();
         foreach (Hero hero in Heroes)
         {
@@ -32,13 +38,13 @@ class Round
                 availableHeroes.RemoveAt(0);
                 break;
             }
-            int index1 = Random.Shared.Next(availableHeroes.Count);
+            int index1 = _random.Next(availableHeroes.Count);
             Hero first = availableHeroes[index1];
             availableHeroes.RemoveAt(index1);
-            int index2 = Random.Shared.Next(availableHeroes.Count);
+            int index2 = _random.Next(availableHeroes.Count);
             Hero second = availableHeroes[index2];
             availableHeroes.RemoveAt(index2);
-            duels.Add(new Duel<Hero>(first, second));
+            duels.Add(new Duel<Hero>(first, second, _random));
         }
         Console.WriteLine($"Создано {duels.Count} дуэлей:");
         return duels;

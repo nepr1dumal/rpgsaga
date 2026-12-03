@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="rpgsaga/rpgsaga.csproj" />
+  <Project Path="RPGSaga.Tests/RPGSaga.Tests.csproj" />
+</Solution>
