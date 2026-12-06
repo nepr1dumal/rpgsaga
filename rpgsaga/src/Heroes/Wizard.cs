@@ -15,7 +15,7 @@ class Wizard : Hero, ISpellCaster
         _random = random;
         MaxMana = 100;
         Mana = MaxMana;
-
+        
         Spells.Add(new Spell("Magic Arrow", 30, 20));
         Spells.Add(new Spell("FireBall", 50, 40));
         Spells.Add(new Spell("Sun Strike", 75, 65));

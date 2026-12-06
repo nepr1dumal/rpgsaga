@@ -57,11 +57,13 @@ class Round
             int number = 1;
             foreach (Duel<Hero> duel in Duels)
             {
-                Console.WriteLine($"Дуэль {number}: {duel}");
-                Hero? winner = duel.Fight();
-                Console.WriteLine(string.Join("\n", duel.BattleLog));
-                if (winner != null)
+                try
                 {
+                    Console.WriteLine($"Дуэль {number}: {duel}");
+                    Hero? winner = duel.Fight();
+                    Console.WriteLine(string.Join("\n", duel.BattleLog));
+                    if (winner != null)
+                    {
                     Winners.Add(winner);
                     _statistic[winner].PlusWin();
                     if (winner.Equals(duel.First))
@@ -72,12 +74,16 @@ class Round
                     {
                         _statistic[duel.First].PlusLoss();
                     }
-                }
-                else
-                {
+                    }
+                    else
+                    {
                     Console.WriteLine("Оба героя мертвы, ошибочная дуэль");
+                    }
+                    number++;
+                } catch (InvalidOperationException) 
+                {
+                    throw;
                 }
-                number++;
             }
         }
         Finish = true;

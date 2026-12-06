@@ -2,7 +2,7 @@
   <root>
     <mxCell id="0" />
     <mxCell id="1" parent="0" />
-    <mxCell id="gameRound" edge="1" parent="1" source="game" style="edgeStyle=orthogonalEdgeStyle;rounded=0;dashed=1;startArrow=none;startFill=0;endArrow=open;endFill=0;endSize=9;startSize=10;strokeColor=#91A4B7;strokeWidth=1.2;fontColor=#B4D4EF;fontFamily=Helvetica;fontSize=12;labelBackgroundColor=#121212;jumpStyle=arc;jumpSize=7;exitX=1;exitY=0.46666667;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.32863850;entryDx=0;entryDy=0;entryPerimeter=0;" target="round" value="«create»">
+    <mxCell id="gameRound" edge="1" parent="1" source="game" style="edgeStyle=orthogonalEdgeStyle;rounded=0;dashed=1;startArrow=none;startFill=0;endArrow=open;endFill=0;endSize=9;startSize=10;strokeColor=#91A4B7;strokeWidth=1.2;fontColor=#B4D4EF;fontFamily=Helvetica;fontSize=12;labelBackgroundColor=#121212;jumpStyle=arc;jumpSize=7;exitX=1;exitY=0.34653465;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.28340081;entryDx=0;entryDy=0;entryPerimeter=0;" target="round" value="«create»">
       <mxGeometry relative="1" as="geometry">
         <mxPoint y="-12" as="offset" />
       </mxGeometry>
@@ -11,11 +11,11 @@
       <mxGeometry relative="1" x="0.6" as="geometry">
         <mxPoint y="-12" as="offset" />
         <Array as="points">
-          <mxPoint x="262" y="484" />
+          <mxPoint x="262" y="540" />
         </Array>
       </mxGeometry>
     </mxCell>
-    <mxCell id="roundDuel" edge="1" parent="1" source="round" style="edgeStyle=orthogonalEdgeStyle;rounded=0;dashed=0;startArrow=diamond;startFill=1;endArrow=none;endFill=0;endSize=9;startSize=10;strokeColor=#91A4B7;strokeWidth=1.2;fontColor=#B4D4EF;fontFamily=Helvetica;fontSize=12;labelBackgroundColor=#121212;jumpStyle=arc;jumpSize=7;exitX=1;exitY=0.32863850;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.41666667;entryDx=0;entryDy=0;entryPerimeter=0;" target="duel" value="Duels 0..*">
+    <mxCell id="roundDuel" edge="1" parent="1" source="round" style="edgeStyle=orthogonalEdgeStyle;rounded=0;dashed=0;startArrow=diamond;startFill=1;endArrow=none;endFill=0;endSize=9;startSize=10;strokeColor=#91A4B7;strokeWidth=1.2;fontColor=#B4D4EF;fontFamily=Helvetica;fontSize=12;labelBackgroundColor=#121212;jumpStyle=arc;jumpSize=7;exitX=1;exitY=0.28340081;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.34653465;entryDx=0;entryDy=0;entryPerimeter=0;" target="duel" value="Duels 0..*">
       <mxGeometry relative="1" as="geometry">
         <mxPoint y="-12" as="offset" />
       </mxGeometry>
@@ -34,7 +34,7 @@
       <mxGeometry relative="1" x="0.61568627" as="geometry">
         <mxPoint y="-12" as="offset" />
         <Array as="points">
-          <mxPoint x="1208" y="470" />
+          <mxPoint x="1208" y="526" />
         </Array>
       </mxGeometry>
     </mxCell>
@@ -42,35 +42,43 @@
       <mxGeometry relative="1" x="0.48176583" as="geometry">
         <mxPoint y="-12" as="offset" />
         <Array as="points">
-          <mxPoint x="1362" y="582" />
+          <mxPoint x="1362" y="638" />
         </Array>
       </mxGeometry>
     </mxCell>
     <mxCell id="knightHero" edge="1" parent="1" source="knight" style="edgeStyle=orthogonalEdgeStyle;rounded=0;dashed=0;startArrow=none;startFill=0;endArrow=block;endFill=0;endSize=15;startSize=10;strokeColor=#91A4B7;strokeWidth=1.2;fontColor=#B4D4EF;fontFamily=Helvetica;fontSize=12;labelBackgroundColor=#121212;jumpStyle=arc;jumpSize=7;exitX=0.5;exitY=0;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.2;entryY=1;entryDx=0;entryDy=0;entryPerimeter=0;" target="hero" value="">
       <mxGeometry relative="1" as="geometry">
         <Array as="points">
-          <mxPoint x="205" y="730" />
-          <mxPoint x="504" y="730" />
+          <mxPoint x="205" y="786" />
+          <mxPoint x="504" y="786" />
         </Array>
       </mxGeometry>
     </mxCell>
     <mxCell id="archerHero" edge="1" parent="1" source="archer" style="edgeStyle=orthogonalEdgeStyle;rounded=0;dashed=0;startArrow=none;startFill=0;endArrow=block;endFill=0;endSize=15;startSize=10;strokeColor=#91A4B7;strokeWidth=1.2;fontColor=#B4D4EF;fontFamily=Helvetica;fontSize=12;labelBackgroundColor=#121212;jumpStyle=arc;jumpSize=7;exitX=0.5;exitY=0;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;entryPerimeter=0;" target="hero" value="">
       <mxGeometry relative="1" as="geometry">
         <Array as="points">
-          <mxPoint x="575" y="730" />
-          <mxPoint x="660" y="730" />
+          <mxPoint x="575" y="786" />
+          <mxPoint x="660" y="786" />
         </Array>
       </mxGeometry>
     </mxCell>
     <mxCell id="wizardHero" edge="1" parent="1" source="wizard" style="edgeStyle=orthogonalEdgeStyle;rounded=0;dashed=0;startArrow=none;startFill=0;endArrow=block;endFill=0;endSize=15;startSize=10;strokeColor=#91A4B7;strokeWidth=1.2;fontColor=#B4D4EF;fontFamily=Helvetica;fontSize=12;labelBackgroundColor=#121212;jumpStyle=arc;jumpSize=7;exitX=0.5;exitY=0;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.8;entryY=1;entryDx=0;entryDy=0;entryPerimeter=0;" target="hero" value="">
       <mxGeometry relative="1" as="geometry">
         <Array as="points">
-          <mxPoint x="995" y="730" />
-          <mxPoint x="816" y="730" />
+          <mxPoint x="995" y="786" />
+          <mxPoint x="816" y="786" />
         </Array>
       </mxGeometry>
     </mxCell>
-    <mxCell id="wizardSpell" edge="1" parent="1" source="wizard" style="edgeStyle=orthogonalEdgeStyle;rounded=0;dashed=0;startArrow=diamond;startFill=1;endArrow=none;endFill=0;endSize=9;startSize=10;strokeColor=#91A4B7;strokeWidth=1.2;fontColor=#B4D4EF;fontFamily=Helvetica;fontSize=12;labelBackgroundColor=#121212;jumpStyle=arc;jumpSize=7;exitX=1;exitY=0.3;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" target="spell" value="Spells 0..*">
+    <mxCell id="peasantHero" edge="1" parent="1" source="peasant" style="edgeStyle=orthogonalEdgeStyle;rounded=0;dashed=0;startArrow=none;startFill=0;endArrow=block;endFill=0;endSize=15;startSize=10;strokeColor=#91A4B7;strokeWidth=1.2;fontColor=#B4D4EF;fontFamily=Helvetica;fontSize=12;labelBackgroundColor=#121212;jumpStyle=arc;jumpSize=7;exitX=0.5;exitY=0;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.93;entryY=1;entryDx=0;entryDy=0;entryPerimeter=0;" target="hero" value="">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="1805" y="776" />
+          <mxPoint x="883.6" y="776" />
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="wizardSpell" edge="1" parent="1" source="wizard" style="edgeStyle=orthogonalEdgeStyle;rounded=0;dashed=0;startArrow=diamond;startFill=1;endArrow=none;endFill=0;endSize=9;startSize=10;strokeColor=#91A4B7;strokeWidth=1.2;fontColor=#B4D4EF;fontFamily=Helvetica;fontSize=12;labelBackgroundColor=#121212;jumpStyle=arc;jumpSize=7;exitX=1;exitY=0.26223776;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" target="spell" value="Spells 0..*">
       <mxGeometry relative="1" as="geometry">
         <mxPoint y="-12" as="offset" />
       </mxGeometry>
@@ -89,7 +97,7 @@
     <mxCell id="casterSpell" edge="1" parent="1" source="ispellcaster" style="edgeStyle=orthogonalEdgeStyle;rounded=0;dashed=1;startArrow=none;startFill=0;endArrow=open;endFill=0;endSize=9;startSize=10;strokeColor=#91A4B7;strokeWidth=1.2;fontColor=#B4D4EF;fontFamily=Helvetica;fontSize=12;labelBackgroundColor=#121212;jumpStyle=arc;jumpSize=7;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;entryPerimeter=0;" target="spell" value="«use»">
       <mxGeometry relative="1" x="0.57575758" as="geometry">
         <Array as="points">
-          <mxPoint x="1430" y="1175" />
+          <mxPoint x="1430" y="1231" />
         </Array>
       </mxGeometry>
     </mxCell>
@@ -112,40 +120,40 @@
       </mxGeometry>
     </mxCell>
     <mxCell id="game" parent="1" style="swimlane;fontStyle=1;startSize=32;swimlaneFillColor=#141414;strokeColor=#657786;fontColor=#B4D4EF;rounded=0;fillColor=#1C242E;fontSize=13;fontFamily=Helvetica;html=0;" value="Game" vertex="1">
-      <mxGeometry height="150" width="405" x="60" y="145" as="geometry" />
+      <mxGeometry height="202" width="405" x="60" y="145" as="geometry" />
     </mxCell>
-    <mxCell id="gameFields" connectable="0" parent="game" style="text;html=0;align=left;verticalAlign=top;fontColor=#FFFFFF;fontSize=12;fontFamily=Helvetica;spacingLeft=8;movable=0;rotatable=0;" value="+ HeroesAvailable: List&lt;Hero&gt; { get; private set; }&#xa;+ Statistics: Dictionary&lt;Hero, HeroStatistic&gt; { get; private set; }" vertex="1">
-      <mxGeometry height="48" width="405" y="40" as="geometry" />
+    <mxCell id="gameFields" connectable="0" parent="game" style="text;html=0;align=left;verticalAlign=top;fontColor=#FFFFFF;fontSize=12;fontFamily=Helvetica;spacingLeft=8;movable=0;rotatable=0;" value="- _random: Random {readonly}&#xa;+ HeroesAvailable: List&lt;Hero&gt; { get; private set; }&#xa;+ Statistics: Dictionary&lt;Hero, HeroStatistic&gt; { get; private set; }" vertex="1">
+      <mxGeometry height="66" width="405" y="40" as="geometry" />
     </mxCell>
-    <mxCell id="gameMethods" connectable="0" parent="game" style="text;html=0;align=left;verticalAlign=top;fontColor=#FFFFFF;fontSize=12;fontFamily=Helvetica;spacingLeft=8;movable=0;rotatable=0;" value="+ Run(): void&#xa;- Populate(): void" vertex="1">
-      <mxGeometry height="48" width="405" y="100" as="geometry" />
+    <mxCell id="gameMethods" connectable="0" parent="game" style="text;html=0;align=left;verticalAlign=top;fontColor=#FFFFFF;fontSize=12;fontFamily=Helvetica;spacingLeft=8;movable=0;rotatable=0;" value="+ Game()&#xa;~ Game(random: Random)&#xa;+ Run(): void&#xa;- Populate(): void" vertex="1">
+      <mxGeometry height="82" width="405" y="118" as="geometry" />
     </mxCell>
     <mxCell id="gameDivider" connectable="0" parent="game" style="shape=line;strokeColor=#46515C;strokeWidth=1;movable=0;resizable=0;" vertex="1">
-      <mxGeometry height="1" width="405" y="90" as="geometry" />
+      <mxGeometry height="1" width="405" y="108" as="geometry" />
     </mxCell>
     <mxCell id="round" parent="1" style="swimlane;fontStyle=1;startSize=32;swimlaneFillColor=#141414;strokeColor=#657786;fontColor=#B4D4EF;rounded=0;fillColor=#1C242E;fontSize=13;fontFamily=Helvetica;html=0;" value="Round" vertex="1">
-      <mxGeometry height="213" width="480" x="550" y="145" as="geometry" />
+      <mxGeometry height="247" width="480" x="550" y="145" as="geometry" />
     </mxCell>
-    <mxCell id="roundFields" connectable="0" parent="round" style="text;html=0;align=left;verticalAlign=top;fontColor=#FFFFFF;fontSize=12;fontFamily=Helvetica;spacingLeft=8;movable=0;rotatable=0;" value="+ Heroes: List&lt;Hero&gt; { get; private set; }&#xa;+ Duels: List&lt;Duel&lt;Hero&gt;&gt; { get; private set; }&#xa;+ Winners: List&lt;Hero&gt; { get; private set; }&#xa;- _statistic: Dictionary&lt;Hero, HeroStatistic&gt; {readonly}&#xa;+ Finish: bool { get; private set; }" vertex="1">
-      <mxGeometry height="92" width="480" y="40" as="geometry" />
+    <mxCell id="roundFields" connectable="0" parent="round" style="text;html=0;align=left;verticalAlign=top;fontColor=#FFFFFF;fontSize=12;fontFamily=Helvetica;spacingLeft=8;movable=0;rotatable=0;" value="- _random: Random {readonly}&#xa;+ Heroes: List&lt;Hero&gt; { get; private set; }&#xa;+ Duels: List&lt;Duel&lt;Hero&gt;&gt; { get; private set; }&#xa;+ Winners: List&lt;Hero&gt; { get; private set; }&#xa;- _statistic: Dictionary&lt;Hero, HeroStatistic&gt; {readonly}&#xa;+ Finish: bool { get; private set; }" vertex="1">
+      <mxGeometry height="109" width="480" y="40" as="geometry" />
     </mxCell>
-    <mxCell id="roundMethods" connectable="0" parent="round" style="text;html=0;align=left;verticalAlign=top;fontColor=#FFFFFF;fontSize=12;fontFamily=Helvetica;spacingLeft=8;movable=0;rotatable=0;" value="+ Round(heroes: List&lt;Hero&gt;)&#xa;- MakeListOfDuels(): List&lt;Duel&lt;Hero&gt;&gt;&#xa;+ Play(): (List&lt;Hero&gt; Winners, Dictionary&lt;Hero, HeroStatistic&gt; Statistic)" vertex="1">
-      <mxGeometry height="67" width="480" y="144" as="geometry" />
+    <mxCell id="roundMethods" connectable="0" parent="round" style="text;html=0;align=left;verticalAlign=top;fontColor=#FFFFFF;fontSize=12;fontFamily=Helvetica;spacingLeft=8;movable=0;rotatable=0;" value="+ Round(heroes: List&lt;Hero&gt;)&#xa;~ Round(heroes: List&lt;Hero&gt;, random: Random)&#xa;- MakeListOfDuels(): List&lt;Duel&lt;Hero&gt;&gt;&#xa;+ Play(): (List&lt;Hero&gt; Winners, Dictionary&lt;Hero, HeroStatistic&gt; Statistic)" vertex="1">
+      <mxGeometry height="84" width="480" y="161" as="geometry" />
     </mxCell>
     <mxCell id="roundDivider" connectable="0" parent="round" style="shape=line;strokeColor=#46515C;strokeWidth=1;movable=0;resizable=0;" vertex="1">
-      <mxGeometry height="1" width="480" y="134" as="geometry" />
+      <mxGeometry height="1" width="480" y="151" as="geometry" />
     </mxCell>
     <mxCell id="duel" parent="1" style="swimlane;fontStyle=1;startSize=32;swimlaneFillColor=#141414;strokeColor=#657786;fontColor=#B4D4EF;rounded=0;fillColor=#1C242E;fontSize=13;fontFamily=Helvetica;html=0;" value="Duel&lt;T&gt; where T : Hero" vertex="1">
-      <mxGeometry height="168" width="310" x="1130" y="145" as="geometry" />
+      <mxGeometry height="202" width="310" x="1130" y="145" as="geometry" />
     </mxCell>
-    <mxCell id="duelFields" connectable="0" parent="duel" style="text;html=0;align=left;verticalAlign=top;fontColor=#FFFFFF;fontSize=12;fontFamily=Helvetica;spacingLeft=8;movable=0;rotatable=0;" value="+ First: T { get; private set; }&#xa;+ Second: T { get; private set; }&#xa;+ BattleLog: List&lt;String&gt; { get; }" vertex="1">
-      <mxGeometry height="56" width="310" y="40" as="geometry" />
+    <mxCell id="duelFields" connectable="0" parent="duel" style="text;html=0;align=left;verticalAlign=top;fontColor=#FFFFFF;fontSize=12;fontFamily=Helvetica;spacingLeft=8;movable=0;rotatable=0;" value="- _random: Random {readonly}&#xa;+ First: T { get; private set; }&#xa;+ Second: T { get; private set; }&#xa;+ BattleLog: List&lt;String&gt; { get; }" vertex="1">
+      <mxGeometry height="73" width="310" y="40" as="geometry" />
     </mxCell>
-    <mxCell id="duelMethods" connectable="0" parent="duel" style="text;html=0;align=left;verticalAlign=top;fontColor=#FFFFFF;fontSize=12;fontFamily=Helvetica;spacingLeft=8;movable=0;rotatable=0;" value="+ Duel(first: T, second: T)&#xa;+ Fight(): T?&#xa;+ ToString(): string {override}" vertex="1">
-      <mxGeometry height="58" width="310" y="108" as="geometry" />
+    <mxCell id="duelMethods" connectable="0" parent="duel" style="text;html=0;align=left;verticalAlign=top;fontColor=#FFFFFF;fontSize=12;fontFamily=Helvetica;spacingLeft=8;movable=0;rotatable=0;" value="+ Duel(first: T, second: T)&#xa;~ Duel(first: T, second: T, random: Random)&#xa;+ Fight(): T?&#xa;+ ToString(): string {override}" vertex="1">
+      <mxGeometry height="75" width="310" y="125" as="geometry" />
     </mxCell>
     <mxCell id="duelDivider" connectable="0" parent="duel" style="shape=line;strokeColor=#46515C;strokeWidth=1;movable=0;resizable=0;" vertex="1">
-      <mxGeometry height="1" width="310" y="98" as="geometry" />
+      <mxGeometry height="1" width="310" y="115" as="geometry" />
     </mxCell>
     <mxCell id="heroStatistic" parent="1" style="swimlane;fontStyle=1;startSize=32;swimlaneFillColor=#141414;strokeColor=#657786;fontColor=#B4D4EF;rounded=0;fillColor=#1C242E;fontSize=13;fontFamily=Helvetica;html=0;" value="HeroStatistic" vertex="1">
       <mxGeometry height="155" width="280" x="1520" y="145" as="geometry" />
@@ -160,7 +168,7 @@
       <mxGeometry height="44" width="280" y="109" as="geometry" />
     </mxCell>
     <mxCell id="hero" parent="1" style="swimlane;fontStyle=3;startSize=46;swimlaneFillColor=#141414;strokeColor=#657786;fontColor=#B4D4EF;rounded=0;fillColor=#272337;fontSize=13;fontFamily=Helvetica;html=0;" value="«abstract»&#xa;Hero" vertex="1">
-      <mxGeometry height="280" width="520" x="400" y="400" as="geometry" />
+      <mxGeometry height="280" width="520" x="400" y="456" as="geometry" />
     </mxCell>
     <mxCell id="heroFields" connectable="0" parent="hero" style="text;html=0;align=left;verticalAlign=top;fontColor=#FFFFFF;fontSize=12;fontFamily=Helvetica;spacingLeft=8;movable=0;rotatable=0;" value="+ Name: string { get; }&#xa;+ Hp: int { get; private set; }&#xa;+ MaxHp: int { get; private set; }&#xa;+ Damage: int { get; private set; }&#xa;+ DefencePoint: double { get; private set; }" vertex="1">
       <mxGeometry height="88" width="520" y="55" as="geometry" />
@@ -172,37 +180,49 @@
       <mxGeometry height="1" width="520" y="145" as="geometry" />
     </mxCell>
     <mxCell id="knight" parent="1" style="swimlane;fontStyle=1;startSize=32;swimlaneFillColor=#141414;strokeColor=#657786;fontColor=#B4D4EF;rounded=0;fillColor=#1C242E;fontSize=13;fontFamily=Helvetica;html=0;" value="Knight" vertex="1">
-      <mxGeometry height="125" width="290" x="60" y="790" as="geometry" />
+      <mxGeometry height="176" width="290" x="60" y="846" as="geometry" />
     </mxCell>
-    <mxCell id="knightMethods" connectable="0" parent="knight" style="text;html=0;align=left;verticalAlign=top;fontColor=#FFFFFF;fontSize=12;fontFamily=Helvetica;spacingLeft=8;movable=0;rotatable=0;" value="+ Knight(name: string)&#xa;+ Attack(target: Hero): string {override}&#xa;- HeavyAttack(): int" vertex="1">
-      <mxGeometry height="83" width="290" y="40" as="geometry" />
+    <mxCell id="peasant" parent="1" style="swimlane;fontStyle=1;startSize=32;swimlaneFillColor=#141414;strokeColor=#657786;fontColor=#B4D4EF;rounded=0;fillColor=#1C242E;fontSize=13;fontFamily=Helvetica;html=0;" value="Peasant" vertex="1">
+      <mxGeometry height="102" width="290" x="1660" y="846" as="geometry" />
+    </mxCell>
+    <mxCell id="knightFields" connectable="0" parent="knight" style="text;html=0;align=left;verticalAlign=top;fontColor=#FFFFFF;fontSize=12;fontFamily=Helvetica;spacingLeft=8;movable=0;rotatable=0;" value="- _random: Random {readonly}" vertex="1">
+      <mxGeometry height="30" width="290" y="40" as="geometry" />
+    </mxCell><mxCell id="knightDivider" connectable="0" parent="knight" style="shape=line;strokeColor=#46515C;strokeWidth=1;movable=0;resizable=0;" vertex="1">
+      <mxGeometry height="1" width="290" y="72" as="geometry" />
+    </mxCell><mxCell id="knightMethods" connectable="0" parent="knight" style="text;html=0;align=left;verticalAlign=top;fontColor=#FFFFFF;fontSize=12;fontFamily=Helvetica;spacingLeft=8;movable=0;rotatable=0;" value="+ Knight(name: string)&#xa;~ Knight(name: string, random: Random)&#xa;+ Attack(target: Hero): string {override}&#xa;- HeavyAttack(): int" vertex="1">
+      <mxGeometry height="92" width="290" y="82" as="geometry" />
+    </mxCell>
+    <mxCell id="peasantMethods" connectable="0" parent="peasant" style="text;html=0;align=left;verticalAlign=top;fontColor=#FFFFFF;fontSize=12;fontFamily=Helvetica;spacingLeft=8;movable=0;rotatable=0;" value="+ Peasant(name: string)&#xa;+ Attack(target: Hero): string {override}" vertex="1">
+      <mxGeometry height="60" width="290" y="40" as="geometry" />
     </mxCell>
     <mxCell id="archer" parent="1" style="swimlane;fontStyle=1;startSize=32;swimlaneFillColor=#141414;strokeColor=#657786;fontColor=#B4D4EF;rounded=0;fillColor=#1C242E;fontSize=13;fontFamily=Helvetica;html=0;" value="Archer" vertex="1">
-      <mxGeometry height="205" width="330" x="410" y="790" as="geometry" />
+      <mxGeometry height="241" width="330" x="410" y="846" as="geometry" />
     </mxCell>
-    <mxCell id="archerFields" connectable="0" parent="archer" style="text;html=0;align=left;verticalAlign=top;fontColor=#FFFFFF;fontSize=12;fontFamily=Helvetica;spacingLeft=8;movable=0;rotatable=0;" value="+ ChanceOfEvasion: double { get; private set; }" vertex="1">
-      <mxGeometry height="32" width="330" y="40" as="geometry" />
+    <mxCell id="archerFields" connectable="0" parent="archer" style="text;html=0;align=left;verticalAlign=top;fontColor=#FFFFFF;fontSize=12;fontFamily=Helvetica;spacingLeft=8;movable=0;rotatable=0;" value="- _random: Random {readonly}&#xa;+ ChanceOfEvasion: double { get; private set; }" vertex="1">
+      <mxGeometry height="50" width="330" y="40" as="geometry" />
     </mxCell>
-    <mxCell id="archerMethods" connectable="0" parent="archer" style="text;html=0;align=left;verticalAlign=top;fontColor=#FFFFFF;fontSize=12;fontFamily=Helvetica;spacingLeft=8;movable=0;rotatable=0;" value="+ Archer(name: string)&#xa;- CriticalHit(): int&#xa;+ Attack(target: Hero): string {override}&#xa;+ Dodge(): bool&#xa;+ ReceiveAttack(damage: int): int {override}&#xa;+ ToString(): string {override}" vertex="1">
-      <mxGeometry height="119" width="330" y="84" as="geometry" />
+    
+    <mxCell id="archerMethods" connectable="0" parent="archer" style="text;html=0;align=left;verticalAlign=top;fontColor=#FFFFFF;fontSize=12;fontFamily=Helvetica;spacingLeft=8;movable=0;rotatable=0;" value="+ Archer(name: string)&#xa;~ Archer(name: string, random: Random)&#xa;- CriticalHit(): int&#xa;+ Attack(target: Hero): string {override}&#xa;+ Dodge(): bool&#xa;+ ReceiveAttack(damage: int): int {override}&#xa;+ ToString(): string {override}" vertex="1">
+      <mxGeometry height="137" width="330" y="102" as="geometry" />
     </mxCell>
     <mxCell id="archerDivider" connectable="0" parent="archer" style="shape=line;strokeColor=#46515C;strokeWidth=1;movable=0;resizable=0;" vertex="1">
-      <mxGeometry height="1" width="330" y="74" as="geometry" />
+      <mxGeometry height="1" width="330" y="92" as="geometry" />
     </mxCell>
+    
     <mxCell id="wizard" parent="1" style="swimlane;fontStyle=1;startSize=32;swimlaneFillColor=#141414;strokeColor=#657786;fontColor=#B4D4EF;rounded=0;fillColor=#1C242E;fontSize=13;fontFamily=Helvetica;html=0;" value="Wizard" vertex="1">
-      <mxGeometry height="250" width="350" x="820" y="790" as="geometry" />
+      <mxGeometry height="286" width="350" x="820" y="846" as="geometry" />
     </mxCell>
-    <mxCell id="wizardFields" connectable="0" parent="wizard" style="text;html=0;align=left;verticalAlign=top;fontColor=#FFFFFF;fontSize=12;fontFamily=Helvetica;spacingLeft=8;movable=0;rotatable=0;" value="+ MaxMana: int { get; private set; }&#xa;+ Mana: int { get; private set; }&#xa;- Spells: List&lt;Spell&gt; { get; }" vertex="1">
-      <mxGeometry height="64" width="350" y="40" as="geometry" />
+    <mxCell id="wizardFields" connectable="0" parent="wizard" style="text;html=0;align=left;verticalAlign=top;fontColor=#FFFFFF;fontSize=12;fontFamily=Helvetica;spacingLeft=8;movable=0;rotatable=0;" value="- _random: Random {readonly}&#xa;+ MaxMana: int { get; private set; }&#xa;+ Mana: int { get; private set; }&#xa;- Spells: List&lt;Spell&gt; { get; }" vertex="1">
+      <mxGeometry height="82" width="350" y="40" as="geometry" />
     </mxCell>
-    <mxCell id="wizardMethods" connectable="0" parent="wizard" style="text;html=0;align=left;verticalAlign=top;fontColor=#FFFFFF;fontSize=12;fontFamily=Helvetica;spacingLeft=8;movable=0;rotatable=0;" value="+ Wizard(name: string)&#xa;+ Attack(target: Hero): string {override}&#xa;- SelectSpell(): Spell?&#xa;+ CastSpell(spell: Spell, target: Hero): int?&#xa;+ Refresh(): void {override}&#xa;+ ToString(): string {override}" vertex="1">
-      <mxGeometry height="132" width="350" y="116" as="geometry" />
+    <mxCell id="wizardMethods" connectable="0" parent="wizard" style="text;html=0;align=left;verticalAlign=top;fontColor=#FFFFFF;fontSize=12;fontFamily=Helvetica;spacingLeft=8;movable=0;rotatable=0;" value="+ Wizard(name: string)&#xa;~ Wizard(name: string, random: Random)&#xa;+ Attack(target: Hero): string {override}&#xa;- SelectSpell(): Spell?&#xa;+ CastSpell(spell: Spell, target: Hero): int?&#xa;+ Refresh(): void {override}&#xa;+ ToString(): string {override}" vertex="1">
+      <mxGeometry height="150" width="350" y="134" as="geometry" />
     </mxCell>
     <mxCell id="wizardDivider" connectable="0" parent="wizard" style="shape=line;strokeColor=#46515C;strokeWidth=1;movable=0;resizable=0;" vertex="1">
-      <mxGeometry height="1" width="350" y="106" as="geometry" />
+      <mxGeometry height="1" width="350" y="124" as="geometry" />
     </mxCell>
     <mxCell id="spell" parent="1" style="swimlane;fontStyle=1;startSize=32;swimlaneFillColor=#141414;strokeColor=#657786;fontColor=#B4D4EF;rounded=0;fillColor=#1C242E;fontSize=13;fontFamily=Helvetica;html=0;" value="Spell" vertex="1">
-      <mxGeometry height="150" width="300" x="1280" y="790" as="geometry" />
+      <mxGeometry height="150" width="300" x="1280" y="846" as="geometry" />
     </mxCell>
     <mxCell id="spellFields" connectable="0" parent="spell" style="text;html=0;align=left;verticalAlign=top;fontColor=#FFFFFF;fontSize=12;fontFamily=Helvetica;spacingLeft=8;movable=0;rotatable=0;" value="+ Name: string { get; private set; }&#xa;+ Damage: int { get; private set; }&#xa;+ Cost: int { get; private set; }" vertex="1">
       <mxGeometry height="60" width="300" y="40" as="geometry" />
@@ -214,13 +234,13 @@
       <mxGeometry height="1" width="300" y="102" as="geometry" />
     </mxCell>
     <mxCell id="ievasive" parent="1" style="swimlane;fontStyle=3;startSize=46;swimlaneFillColor=#141414;strokeColor=#568C83;fontColor=#A7DFD4;rounded=0;fillColor=#173530;fontSize=13;fontFamily=Helvetica;html=0;" value="«interface»&#xa;IEvasive" vertex="1">
-      <mxGeometry height="90" width="330" x="410" y="1130" as="geometry" />
+      <mxGeometry height="90" width="330" x="410" y="1186" as="geometry" />
     </mxCell>
     <mxCell id="ievasiveMethods" connectable="0" parent="ievasive" style="text;html=0;align=left;verticalAlign=top;fontColor=#FFFFFF;fontSize=12;fontFamily=Helvetica;spacingLeft=8;movable=0;rotatable=0;" value="+ Dodge(): bool" vertex="1">
       <mxGeometry height="33" width="330" y="55" as="geometry" />
     </mxCell>
     <mxCell id="ispellcaster" parent="1" style="swimlane;fontStyle=3;startSize=46;swimlaneFillColor=#141414;strokeColor=#568C83;fontColor=#A7DFD4;rounded=0;fillColor=#173530;fontSize=13;fontFamily=Helvetica;html=0;" value="«interface»&#xa;ISpellCaster" vertex="1">
-      <mxGeometry height="90" width="350" x="820" y="1130" as="geometry" />
+      <mxGeometry height="90" width="350" x="820" y="1186" as="geometry" />
     </mxCell>
     <mxCell id="ispellcasterMethods" connectable="0" parent="ispellcaster" style="text;html=0;align=left;verticalAlign=top;fontColor=#FFFFFF;fontSize=12;fontFamily=Helvetica;spacingLeft=8;movable=0;rotatable=0;" value="+ CastSpell(spell: Spell, target: Hero): int?" vertex="1">
       <mxGeometry height="33" width="350" y="55" as="geometry" />
