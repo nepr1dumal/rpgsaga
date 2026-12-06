@@ -9,6 +9,22 @@ abstract class Hero {
 
     public Hero(int maxHp, string name, int damage, double defencePoint)
     {
+        if (maxHp <= 0)
+        {
+            throw new ArgumentOutOfRangeException(nameof(maxHp), "Максимальное здоровье должно быть больше 0!");
+        }
+        if (string.IsNullOrWhiteSpace(name))
+        {
+            throw new ArgumentException("Имя не должно быть пустым!", nameof(name));
+        }
+        if (damage < 0)
+        {
+            throw new ArgumentOutOfRangeException(nameof(damage), "Урон должен быть неотрицательным!");
+        }
+        if (defencePoint < 0 || defencePoint > 1 || !double.IsFinite(defencePoint))
+        {
+            throw new ArgumentOutOfRangeException(nameof(defencePoint), "Защита должна быть больше 0!");
+        }
         MaxHp = maxHp;
         Hp = maxHp;
         Name = name;

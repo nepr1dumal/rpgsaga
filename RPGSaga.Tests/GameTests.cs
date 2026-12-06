@@ -13,10 +13,10 @@ public class GameTests
 
         // Assert
         Hero winner = Assert.Single(game.HeroesAvailable);
-        Assert.Equal(16, game.Statistics.Count);
-        Assert.Equal(4, game.Statistics[winner].Wins);
+        Assert.Equal(15, game.Statistics.Count);
+        Assert.True(game.Statistics[winner].Wins > 0);
         Assert.Equal(0, game.Statistics[winner].Losses);
-        Assert.Equal(15, game.Statistics.Values.Sum(statistics => statistics.Wins));
-        Assert.Equal(15, game.Statistics.Values.Sum(statistics => statistics.Losses));
+        Assert.Equal(14, game.Statistics.Values.Sum(statistics => statistics.Wins));
+        Assert.Equal(14, game.Statistics.Values.Sum(statistics => statistics.Losses));
     }
 }

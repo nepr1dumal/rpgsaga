@@ -11,8 +11,8 @@ class Game
         _random = random;
     }
 
-    public List<Hero> HeroesAvailable {get; private set;} = new List<Hero>();
-    public Dictionary<Hero, HeroStatistic> Statistics {get; private set;} = new();
+    public List<Hero> HeroesAvailable { get; private set; } = new List<Hero>();
+    public Dictionary<Hero, HeroStatistic> Statistics { get; private set; } = new();
     public void Run()
     {
         Console.WriteLine("RPGSaga succecfully started!");
@@ -20,39 +20,47 @@ class Game
         int number = 1;
         while (HeroesAvailable.Count > 1)
         {
-        foreach (Hero hero in HeroesAvailable)
+            foreach (Hero hero in HeroesAvailable)
             {
-            hero.Refresh();
-            if (number == 1)
+                hero.Refresh();
+                if (number == 1)
                 {
                     Console.WriteLine(hero);
                 }
             }
-        Console.WriteLine($"===== Раунд {number} =====\nВошло на ринг: {HeroesAvailable.Count}");
-        Round round = new(HeroesAvailable, _random);
-        (List<Hero> winners, Dictionary<Hero, HeroStatistic> statistic) = round.Play();
-        foreach (KeyValuePair<Hero, HeroStatistic> stats in statistic)
+            try
             {
-                if (stats.Value.Losses == 1)
+                Console.WriteLine($"===== Раунд {number} =====\nВошло на ринг: {HeroesAvailable.Count}");
+                Round round = new(HeroesAvailable, _random);
+                (List<Hero> winners, Dictionary<Hero, HeroStatistic> statistic) = round.Play();
+                foreach (KeyValuePair<Hero, HeroStatistic> stats in statistic)
                 {
-                    Statistics[stats.Key].PlusLoss();
+                    if (stats.Value.Losses == 1)
+                    {
+                        Statistics[stats.Key].PlusLoss();
+                    }
+                    else if (stats.Value.Wins == 1)
+                    {
+                        Statistics[stats.Key].PlusWin();
+                    }
                 }
-                else if (stats.Value.Wins == 1)
+                HeroesAvailable = winners;
+                number++;
+                if (HeroesAvailable.Count > 1)
                 {
-                    Statistics[stats.Key].PlusWin();
+                    List<string> names = new();
+                    foreach (Hero hero in HeroesAvailable)
+                    {
+                        names.Add(hero.Name);
+                    }
+                    Console.WriteLine($"В следующий раунд прошли: {HeroesAvailable.Count}\nСписок: {string.Join(", ", names)}");
+
                 }
             }
-        HeroesAvailable = winners;
-        number++;
-        if (HeroesAvailable.Count > 1)
+            catch (InvalidOperationException)
             {
-                List<string> names = new();
-                foreach (Hero hero in HeroesAvailable)
-                {
-                    names.Add(hero.Name);
-                }
-                Console.WriteLine($"В следующий раунд прошли: {HeroesAvailable.Count}\nСписок: {string.Join(", ", names)}");
-
+                Console.WriteLine("Найден недопустимый воин! Турнир завершен преждевременно");
+                return;
             }
         }
         if (HeroesAvailable.Count == 1)
@@ -87,35 +95,46 @@ class Game
 
     private void Populate()
     {
-        for (int i = 1; i <= 16; i++)
+        for (int i = 1; i <= 15; i++)
         {
-            int typeOfHero = _random.Next(3);
-            switch (typeOfHero)
+            try
             {
-                case 0: {
-                Knight knight = new ($"Knight {i}", _random);
-                HeroStatistic statistic = new();
-                HeroesAvailable.Add(knight);
-                Statistics.Add(knight, statistic);
-                break;
-                }
-                case 1: {
-                Archer archer = new ($"Archer {i}", _random);
-                HeroStatistic statistic = new();
-                HeroesAvailable.Add(archer);
-                Statistics.Add(archer, statistic);
-                break;
-                }
-                case 2:
+                int typeOfHero = _random.Next(3);
+                switch (typeOfHero)
                 {
-                Wizard wizard = new ($"Wizard {i}", _random);
-                HeroStatistic statistic = new();
-                HeroesAvailable.Add(wizard);
-                Statistics.Add(wizard, statistic);
-                break;
+                    case 0:
+                        {
+                            string name = $"Knight {i}";
+                            Knight knight = new(name, _random);
+                            HeroStatistic statistic = new();
+                            HeroesAvailable.Add(knight);
+                            Statistics.Add(knight, statistic);
+                            break;
+                        }
+                    case 1:
+                        {
+                            string name = $"Archer {i}";
+                            Archer archer = new(name, _random);
+                            HeroStatistic statistic = new();
+                            HeroesAvailable.Add(archer);
+                            Statistics.Add(archer, statistic);
+                            break;
+                        }
+                    case 2:
+                        {
+                            string name = $"Wizard {i}";
+                            Wizard wizard = new(name, _random);
+                            HeroStatistic statistic = new();
+                            HeroesAvailable.Add(wizard);
+                            Statistics.Add(wizard, statistic);
+                            break;
+                        }
                 }
+            } catch (ArgumentException e)
+            {
+                Console.Error.WriteLine(e.Message);
+                Console.Error.WriteLine($"Неверно заполнена информация о герое, герой пропущен!");
             }
         }
-        Console.WriteLine($"Успешно создано героев: {HeroesAvailable.Count}");
     }
 }
