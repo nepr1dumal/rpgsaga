@@ -6,8 +6,8 @@ public class KnightTests
     public void Attack_OnHeavyHit_DealsIncreasedDamage()
     {
         // Arrange
-        Knight attacker = new("Attacker", new FixedRandom(integer: 4));
-        Knight target = new("Target");
+        Knight attacker = new("Attacker", 140, 25, 0.2, new FixedRandom(integer: 4));
+        Knight target = new("Target", 140, 25, 0.2);
 
         // Act
         attacker.Attack(target);

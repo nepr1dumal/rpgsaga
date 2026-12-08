@@ -6,7 +6,7 @@ public class HeroTests
     public void TakeDamage_WithLethalDamage_StopsAtZeroHp()
     {
         // Arrange
-        Hero hero = new Knight("Knight");
+        Hero hero = new Knight("Knight", 140, 25, 0.2);
 
         // Act
         hero.TakeDamage(1_000);
@@ -20,7 +20,7 @@ public class HeroTests
     public void Refresh_RestoresHealth()
     {
         // Arrange
-        Hero hero = new Knight("Knight");
+        Hero hero = new Knight("Knight", 140, 25, 0.2);
         hero.TakeDamage(20);
 
         // Act

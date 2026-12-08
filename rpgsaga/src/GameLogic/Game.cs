@@ -16,7 +16,7 @@ class Game
     public void Run()
     {
         Console.WriteLine("RPGSaga succecfully started!");
-        Populate();
+        (HeroesAvailable, Statistics) = HeroGenerator.Generate();
         int number = 1;
         while (HeroesAvailable.Count > 1)
         {
@@ -90,51 +90,6 @@ class Game
         foreach (string name in outsiders)
         {
             Console.WriteLine(name);
-        }
-    }
-
-    private void Populate()
-    {
-        for (int i = 1; i <= 15; i++)
-        {
-            try
-            {
-                int typeOfHero = _random.Next(3);
-                switch (typeOfHero)
-                {
-                    case 0:
-                        {
-                            string name = $"Knight {i}";
-                            Knight knight = new(name, _random);
-                            HeroStatistic statistic = new();
-                            HeroesAvailable.Add(knight);
-                            Statistics.Add(knight, statistic);
-                            break;
-                        }
-                    case 1:
-                        {
-                            string name = $"Archer {i}";
-                            Archer archer = new(name, _random);
-                            HeroStatistic statistic = new();
-                            HeroesAvailable.Add(archer);
-                            Statistics.Add(archer, statistic);
-                            break;
-                        }
-                    case 2:
-                        {
-                            string name = $"Wizard {i}";
-                            Wizard wizard = new(name, _random);
-                            HeroStatistic statistic = new();
-                            HeroesAvailable.Add(wizard);
-                            Statistics.Add(wizard, statistic);
-                            break;
-                        }
-                }
-            } catch (ArgumentException e)
-            {
-                Console.Error.WriteLine(e.Message);
-                Console.Error.WriteLine($"Неверно заполнена информация о герое, герой пропущен!");
-            }
         }
     }
 }

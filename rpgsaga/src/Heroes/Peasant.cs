@@ -1,6 +1,6 @@
 class Peasant : Hero
 {
-    public Peasant(string name) : base(50, name, 5, 0.0)
+    public Peasant(string name, int maxHp, int damage, double defencePoint) : base(maxHp, name, damage, defencePoint)
     {
     }
 

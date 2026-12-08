@@ -7,9 +7,9 @@ public class RoundTests
     {
         // Arrange
         FixedRandom random = new();
-        Knight first = new("First", random);
-        Knight second = new("Second", random);
-        Knight unpaired = new("Unpaired");
+        Knight first = new("First", 140, 25, 0.2, random);
+        Knight second = new("Second", 140, 25, 0.2, random);
+        Knight unpaired = new("Unpaired", 140, 25, 0.2);
         second.TakeDamage(160);
         Round round = new([first, second, unpaired], random);
 

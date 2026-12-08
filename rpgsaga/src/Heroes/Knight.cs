@@ -2,11 +2,11 @@ class Knight : Hero
 {
     private readonly Random _random;
 
-    public Knight(string name) : this(name, Random.Shared)
+    public Knight(string name, int maxHp, int damage, double defencePoint) : this(name, maxHp, damage, defencePoint, Random.Shared)
     {
     }
 
-    internal Knight(string name, Random random) : base(140, name, 25, 0.2)
+    internal Knight(string name, int maxHp, int damage, double defencePoint, Random random) : base(maxHp, name, damage, defencePoint)
     {
         _random = random;
     }

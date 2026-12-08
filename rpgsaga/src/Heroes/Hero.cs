@@ -1,9 +1,21 @@
+using System.Text.Json.Serialization;
+
+[JsonPolymorphic(TypeDiscriminatorPropertyName = "Type")]
+[JsonDerivedType(typeof(Knight), "Knight")]
+[JsonDerivedType(typeof(Archer), "Archer")]
+[JsonDerivedType(typeof(Wizard), "Wizard")]
+[JsonDerivedType(typeof(Peasant), "Peasant")]
 abstract class Hero {
     
     public string Name { get; }
+
+    [JsonInclude]
     public int Hp {get; private set;}
+    [JsonInclude]
     public int MaxHp {get; private set;}
+    [JsonInclude]
     public int Damage {get; private set;}
+    [JsonInclude]
     public double DefencePoint {get; private set;}
     
 
