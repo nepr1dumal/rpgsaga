@@ -12,7 +12,7 @@ public class ExceptionHandlingTests
         FixedRandom random = new();
 
         // Act
-        Action createHero = () => new Knight(name!, random);
+        Action createHero = () => new Knight(name!, 140, 25, 0.2, random);
 
         // Assert
         Assert.Throws<ArgumentException>("name", createHero);

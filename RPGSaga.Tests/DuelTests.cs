@@ -9,8 +9,8 @@ public class DuelTests
     {
         // Arrange
         FixedRandom random = new();
-        Knight attacker = new("Attacker", random);
-        Knight defender = new("Defender", random);
+        Knight attacker = new("Attacker", 140, 25, 0.2, random);
+        Knight defender = new("Defender", 140, 25, 0.2, random);
         defender.TakeDamage(160);
         FixedRandom initiative = new(startingFighter);
         Duel<Knight> duel = startingFighter == 0

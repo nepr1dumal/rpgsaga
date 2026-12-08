@@ -6,8 +6,8 @@ public class PeasantTests
     public void Attack_ThrowsInvalidOperationExceptionWithoutDamagingTarget()
     {
         // Arrange
-        Peasant peasant = new("Peasant");
-        Knight target = new("Knight");
+        Peasant peasant = new("Peasant", 50, 5, 0.0);
+        Knight target = new("Knight", 140, 25, 0.2);
         int targetHp = target.Hp;
 
         // Act
@@ -22,8 +22,8 @@ public class PeasantTests
     public void WhenAttackedByKnight_TakesDamage()
     {
         // Arrange
-        Peasant peasant = new("Peasant");
-        Knight knight = new("Knight", new FixedRandom());
+        Peasant peasant = new("Peasant", 50, 5, 0.0);
+        Knight knight = new("Knight", 140, 25, 0.2, new FixedRandom());
 
         // Act
         knight.Attack(peasant);
@@ -38,8 +38,8 @@ public class PeasantTests
     {
         // Arrange
         FixedRandom random = new();
-        Knight knight = new("Knight", random);
-        Peasant peasant = new("Peasant");
+        Knight knight = new("Knight", 140, 25, 0.2, random);
+        Peasant peasant = new("Peasant", 50, 5, 0.0);
         peasant.TakeDamage(30);
         Duel<Hero> duel = new(knight, peasant, random);
 

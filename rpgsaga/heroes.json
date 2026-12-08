@@ -1,0 +1,39 @@
+[
+  {
+    "Type": "Knight",
+    "Name": "1",
+    "Hp": 140,
+    "MaxHp": 140,
+    "Damage": 25,
+    "DefencePoint": 0.2
+  },
+  {
+    "Type": "Archer",
+    "ChanceOfEvasion": 0.15,
+    "Name": "2",
+    "Hp": 110,
+    "MaxHp": 110,
+    "Damage": 9,
+    "DefencePoint": 0.1
+  },
+  {
+    "Type": "Wizard",
+    "MaxMana": 100,
+    "Mana": 100,
+    "Name": "3",
+    "Hp": 100,
+    "MaxHp": 100,
+    "Damage": 15,
+    "DefencePoint": 0.05
+  },
+  {
+    "Type": "Wizard",
+    "MaxMana": 100,
+    "Mana": 100,
+    "Name": "4",
+    "Hp": 100,
+    "MaxHp": 100,
+    "Damage": 15,
+    "DefencePoint": 0.05
+  }
+]
