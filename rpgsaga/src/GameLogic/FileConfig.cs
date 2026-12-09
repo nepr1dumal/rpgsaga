@@ -1,17 +1,25 @@
 using System.Text.Json;
+using Serilog;
 
 static class FileConfig
 {
-    private static string Serialize(List<Hero> heroes) => JsonSerializer.Serialize(heroes, new JsonSerializerOptions { WriteIndented = true });
+    private static string Serialize(List<Hero> heroes)
+    {
+        string json = JsonSerializer.Serialize(heroes, new JsonSerializerOptions { WriteIndented = true });
+        Log.Debug("Успешно сериализовано {HeroCount} героев", heroes.Count);
+        return json;
+    }
 
     private static List<Hero>? Deserialize(string heroesInfo)
     {
         if (string.IsNullOrWhiteSpace(heroesInfo))
         {
+            Log.Warning("Файл не содержит данных");
             return null;
         }
         else
         {
+            Log.Debug("Начата десериализация героев");
             return JsonSerializer.Deserialize<List<Hero>>(heroesInfo);
         }
     }
@@ -19,9 +27,15 @@ static class FileConfig
     private static void Save(string filePath, string json)
     {
         File.WriteAllText(filePath, json);
+        Log.Information("Данные сохранены в файл {FilePath}", filePath);
     }
 
-    private static string Load(string filePath) => File.ReadAllText(filePath);
+    private static string Load(string filePath) 
+    {
+        string load =  File.ReadAllText(filePath);
+        Log.Information("Данные загружен из {FilePath}", filePath);
+        return load;
+    }
 
     public static void SaveHeroes(string filePath, List<Hero> heroes)
     {

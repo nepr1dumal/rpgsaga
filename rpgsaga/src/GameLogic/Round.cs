@@ -1,3 +1,5 @@
+using Serilog;
+
 class Round
 {
     private readonly Random _random;
@@ -34,7 +36,7 @@ class Round
             if (availableHeroes.Count == 1)
             {
                 Winners.Add(availableHeroes[0]);
-                Console.WriteLine($"Для бойца {availableHeroes[0].Name} не найдено пары, он автоматически проходит дальше.");
+                Log.Information("Для бойца {Hero} не найдено пары, он автоматически проходит дальше.", availableHeroes[0].Name);
                 availableHeroes.RemoveAt(0);
                 break;
             }
@@ -46,7 +48,7 @@ class Round
             availableHeroes.RemoveAt(index2);
             duels.Add(new Duel<Hero>(first, second, _random));
         }
-        Console.WriteLine($"Создано {duels.Count} дуэлей:");
+        Log.Information("Создано {number} дуэлей:", duels.Count);
         return duels;
     }
 
@@ -59,28 +61,28 @@ class Round
             {
                 try
                 {
-                    Console.WriteLine($"Дуэль {number}: {duel}");
+                    Log.Information("Дуэль {number}: {duel}", number, duel);
                     Hero? winner = duel.Fight();
-                    Console.WriteLine(string.Join("\n", duel.BattleLog));
                     if (winner != null)
                     {
-                    Winners.Add(winner);
-                    _statistic[winner].PlusWin();
-                    if (winner.Equals(duel.First))
-                    {
-                        _statistic[duel.Second].PlusLoss();
+                        Winners.Add(winner);
+                        _statistic[winner].PlusWin();
+                        if (winner.Equals(duel.First))
+                        {
+                            _statistic[duel.Second].PlusLoss();
+                        }
+                        else
+                        {
+                            _statistic[duel.First].PlusLoss();
+                        }
                     }
                     else
                     {
-                        _statistic[duel.First].PlusLoss();
-                    }
-                    }
-                    else
-                    {
-                    Console.WriteLine("Оба героя мертвы, ошибочная дуэль");
+                        Log.Error("Оба героя мертвы, ошибочная дуэль");
                     }
                     number++;
-                } catch (InvalidOperationException) 
+                }
+                catch (InvalidOperationException)
                 {
                     throw;
                 }

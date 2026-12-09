@@ -1,3 +1,5 @@
+using Serilog;
+
 class Game
 {
     private readonly Random _random;
@@ -15,22 +17,19 @@ class Game
     public Dictionary<Hero, HeroStatistic> Statistics { get; private set; } = new();
     public void Run()
     {
-        Console.WriteLine("RPGSaga succecfully started!");
+        Log.Information("Запуск RPGSAGA!");
         (HeroesAvailable, Statistics) = HeroGenerator.Generate();
+        Log.Information("Участники турнира: {@Heroes}", HeroesAvailable);
         int number = 1;
         while (HeroesAvailable.Count > 1)
         {
             foreach (Hero hero in HeroesAvailable)
             {
                 hero.Refresh();
-                if (number == 1)
-                {
-                    Console.WriteLine(hero);
-                }
             }
             try
             {
-                Console.WriteLine($"===== Раунд {number} =====\nВошло на ринг: {HeroesAvailable.Count}");
+                Log.Information("Начат раунд {number}, героев на поле боя: {HeroCount}", number, HeroesAvailable.Count);
                 Round round = new(HeroesAvailable, _random);
                 (List<Hero> winners, Dictionary<Hero, HeroStatistic> statistic) = round.Play();
                 foreach (KeyValuePair<Hero, HeroStatistic> stats in statistic)
@@ -45,6 +44,7 @@ class Game
                     }
                 }
                 HeroesAvailable = winners;
+                Log.Information("Завершён раунд {number}", number);
                 number++;
                 if (HeroesAvailable.Count > 1)
                 {
@@ -53,23 +53,23 @@ class Game
                     {
                         names.Add(hero.Name);
                     }
-                    Console.WriteLine($"В следующий раунд прошли: {HeroesAvailable.Count}\nСписок: {string.Join(", ", names)}");
+                    Log.Information("В следующий раунд прошли {HeroCount} героев. Список {ListName}", HeroesAvailable.Count, names);
 
                 }
             }
-            catch (InvalidOperationException)
+            catch (InvalidOperationException e)
             {
-                Console.WriteLine("Найден недопустимый воин! Турнир завершен преждевременно");
+                Log.Fatal(e, "Найден недопустимый воин! Турнир завершен преждевременно");
                 return;
             }
         }
         if (HeroesAvailable.Count == 1)
         {
-            Console.WriteLine($"Турнир успешно завершен!\nПобедитель: {HeroesAvailable[0].Name}!");
+            Log.Information("Турнир завершен! Победитель {HeroName}", HeroesAvailable[0].Name);
         }
         else if (HeroesAvailable.Count == 0)
         {
-            Console.WriteLine($"Все герои сражались стойко и погибли доказав свою упертость и силу воли. Победителей нет.");
+            Log.Information("Турнир закончился, победитель не определен");
         }
         Console.WriteLine("======================\nСтатистика турнира:");
         var sortedStatistic = Statistics.OrderByDescending(pair => pair.Value.Wins);
