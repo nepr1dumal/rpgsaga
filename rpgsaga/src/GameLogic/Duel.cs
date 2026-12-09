@@ -1,3 +1,5 @@
+using Serilog;
+
 class Duel<T> where T : Hero
 {
     private readonly Random _random;
@@ -20,55 +22,62 @@ class Duel<T> where T : Hero
     {
         if (First.IsAlive() && Second.IsAlive())
         {
-            try
+            while (First.IsAlive() && Second.IsAlive())
             {
-                while (First.IsAlive() && Second.IsAlive())
+                switch (_random.Next(2))
                 {
-                    switch (_random.Next(2))
-                    {
-                        case 0:
-                            BattleLog.Add(First.Attack(Second));
+                    case 0:
+                        {
+                            string action1 = First.Attack(Second);
+                            BattleLog.Add(action1);
+                            Log.Information("{Action}", action1);
                             if (Second.IsAlive())
                             {
-                                BattleLog.Add(Second.Attack(First));
+                                string action2 = Second.Attack(First);
+                                BattleLog.Add(action2);
+                                Log.Information("{Action}", action2);
                             }
-                            break;
-
-                        case 1:
-                            BattleLog.Add(Second.Attack(First));
+                        }
+                        break;
+                    case 1:
+                        {
+                            string action1 = Second.Attack(First);
+                            BattleLog.Add(action1);
+                            Log.Information("{Action}", action1);
                             if (First.IsAlive())
                             {
-                                BattleLog.Add(First.Attack(Second));
+                                string action2 = First.Attack(Second);
+                                BattleLog.Add(action2);
+                                Log.Information("{Action}", action2);
                             }
-                            break;
-                    }
+                        }
+                        break;
                 }
-            }
-            catch (InvalidOperationException e)
-            {
-                Console.Error.WriteLine(e.Message);
-                throw;
             }
 
             if (First.IsAlive())
             {
                 BattleLog.Add($"{Second.Name} повержен!");
+                Log.Information("Победитель дуэли: {HeroName}", First.Name);
                 BattleLog.Add("");
                 return First;
             }
             else
             {
                 BattleLog.Add($"{First.Name} повержен!");
+                Log.Information("Победитель дуэли: {HeroName}", Second.Name);
                 BattleLog.Add("");
                 return Second;
             }
         }
         else if (First.IsAlive())
         {
+            Log.Information("Победитель дуэли: {HeroName}", First.Name);
             return First;
         }
         else if (Second.IsAlive())
         {
+            Log.Information("Победитель дуэли: {HeroName}", Second.Name);
             return Second;
         }
         else
@@ -79,6 +88,6 @@ class Duel<T> where T : Hero
 
     public override string ToString()
     {
-    return $"{First.GetType().Name} {First.Name} vs {Second.GetType().Name} {Second.Name}";
+        return $"{First.GetType().Name} {First.Name} vs {Second.GetType().Name} {Second.Name}";
     }
 }

@@ -1,4 +1,5 @@
 using System.Text.Json;
+using Serilog;
 
 class HeroGenerator
 {
@@ -22,12 +23,13 @@ class HeroGenerator
                             List<Hero>? listHeroes = FileConfig.LoadHeroes("heroes.json");
                             if (listHeroes != null && listHeroes.Count > 0)
                             {
+                                Log.Information("Успешно загружено {HeroCount} героев", listHeroes.Count);
                                 return (listHeroes, listHeroes.ToDictionary(hero => hero, hero => new HeroStatistic()));
                             }
                             else
                             {
 
-                                Console.WriteLine("Ошибка загрузки файла! Создание героев начато с начала!");
+                                Log.Warning("Ошибка загрузки, создание начато с начала!");
                                 listHeroes = NewHeroes();
                                 FileConfig.SaveHeroes("heroes.json", listHeroes);
                                 return (listHeroes, listHeroes.ToDictionary(hero => hero, hero => new HeroStatistic()));
@@ -78,12 +80,13 @@ class HeroGenerator
                         {
                             var (name, maxHp, damage, defencePoint) = ReadBaseStats();
                             Knight knight = new(name, maxHp, damage, defencePoint);
+                            Log.Information("Успешно создан герой {@Hero}", knight);
                             heroes.Add(knight);
                         }
                         catch (ArgumentException e)
                         {
                             i--;
-                            Console.Error.WriteLine(e.Message);
+                            Log.Error(e, "Ошибка создания героя");
                         }
                         break;
                     }
@@ -98,12 +101,13 @@ class HeroGenerator
                                 throw new ArgumentException("Уклонение должно быть дробным числом!");
                             }
                             Archer archer = new(name, maxHp, damage, defencePoint, chanceOfEvasion);
+                            Log.Information("Успешно создан герой {@Hero}", archer);
                             heroes.Add(archer);
                         }
                         catch (ArgumentException e)
                         {
                             i--;
-                            Console.Error.WriteLine(e.Message);
+                            Log.Error(e, "Ошибка создания героя");
                         }
                         break;
                     }
@@ -118,12 +122,13 @@ class HeroGenerator
                                 throw new ArgumentException("Мана должна быть числом!");
                             }
                             Wizard wizard = new(name, maxHp, damage, defencePoint, maxMana);
+                            Log.Information("Успешно создан герой {@Hero}", wizard);
                             heroes.Add(wizard);
                         }
                         catch (ArgumentException e)
                         {
                             i--;
-                            Console.Error.WriteLine(e.Message);
+                            Log.Error(e, "Ошибка создания героя");
                         }
                         break;
                     }
@@ -135,6 +140,7 @@ class HeroGenerator
                     }
             }
         }
+        Log.Information("Создано {HeroCount} героев", heroes.Count);
         return heroes;
     }
 
