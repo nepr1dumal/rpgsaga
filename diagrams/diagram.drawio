@@ -125,7 +125,7 @@
     <mxCell id="gameFields" connectable="0" parent="game" style="text;html=0;align=left;verticalAlign=top;fontColor=#FFFFFF;fontSize=12;fontFamily=Helvetica;spacingLeft=8;movable=0;rotatable=0;" value="- _random: Random {readonly}&#xa;+ HeroesAvailable: List&lt;Hero&gt; { get; private set; }&#xa;+ Statistics: Dictionary&lt;Hero, HeroStatistic&gt; { get; private set; }" vertex="1">
       <mxGeometry height="66" width="405" y="40" as="geometry" />
     </mxCell>
-    <mxCell id="gameMethods" connectable="0" parent="game" style="text;html=0;align=left;verticalAlign=top;fontColor=#FFFFFF;fontSize=12;fontFamily=Helvetica;spacingLeft=8;movable=0;rotatable=0;" value="+ Game()&#xa;~ Game(random: Random)&#xa;+ Run(): void" vertex="1">
+    <mxCell id="gameMethods" connectable="0" parent="game" style="text;html=0;align=left;verticalAlign=top;fontColor=#FFFFFF;fontSize=12;fontFamily=Helvetica;spacingLeft=8;movable=0;rotatable=0;" value="+ Game()&#xa;~ Game(random: Random)&#xa;+ Run(options: LaunchOptions? = null): void" vertex="1">
       <mxGeometry height="66" width="405" y="118" as="geometry" />
     </mxCell>
     <mxCell id="gameDivider" connectable="0" parent="game" style="shape=line;strokeColor=#46515C;strokeWidth=1;movable=0;resizable=0;" vertex="1">
@@ -252,25 +252,52 @@
       <mxGeometry height="25" width="290" y="40" as="geometry" />
     </mxCell>
     <mxCell id="heroGenerator" parent="1" style="swimlane;fontStyle=1;startSize=32;swimlaneFillColor=#141414;strokeColor=#657786;fontColor=#B4D4EF;rounded=0;fillColor=#1C242E;fontSize=13;fontFamily=Helvetica;html=0;" value="HeroGenerator" vertex="1">
-      <mxGeometry height="114" width="500" x="550" y="24" as="geometry" />
+      <mxGeometry height="150" width="500" x="550" y="24" as="geometry" />
     </mxCell>
-    <mxCell id="heroGeneratorMethods" connectable="0" parent="heroGenerator" style="text;html=0;align=left;verticalAlign=top;fontColor=#FFFFFF;fontSize=12;fontFamily=Helvetica;spacingLeft=8;movable=0;rotatable=0;" value="+ Generate(): (List&lt;Hero&gt;, Dictionary&lt;Hero, HeroStatistic&gt;) {static}&#xa;- NewHeroes(): List&lt;Hero&gt; {static}&#xa;- ReadBaseStats(): (string name, int maxHp, int damage,&#xa;    double defencePoint) {static}" vertex="1">
-      <mxGeometry height="72" width="500" y="40" as="geometry" />
+    <mxCell id="heroGeneratorMethods" connectable="0" parent="heroGenerator" style="text;html=0;align=left;verticalAlign=top;fontColor=#FFFFFF;fontSize=12;fontFamily=Helvetica;spacingLeft=8;movable=0;rotatable=0;" value="+ Generate(options: LaunchOptions):&#xa;    (List&lt;Hero&gt;, Dictionary&lt;Hero, HeroStatistic&gt;) {static}&#xa;- NewHeroes(): List&lt;Hero&gt; {static}&#xa;- ReadBaseStats(): (string name, int maxHp, int damage,&#xa;    double defencePoint) {static}&#xa;- GenerateRandomHeroes(heroCount: int): List&lt;Hero&gt; {static}" vertex="1">
+      <mxGeometry height="105" width="500" y="40" as="geometry" />
     </mxCell>
     <mxCell id="fileConfig" parent="1" style="swimlane;fontStyle=3;startSize=46;swimlaneFillColor=#141414;strokeColor=#657786;fontColor=#B4D4EF;rounded=0;fillColor=#1C242E;fontSize=13;fontFamily=Helvetica;html=0;" value="«static»&#xa;FileConfig" vertex="1">
-      <mxGeometry height="162" width="500" x="1130" y="24" as="geometry" />
+      <mxGeometry height="194" width="500" x="1130" y="24" as="geometry" />
     </mxCell>
-    <mxCell id="fileConfigMethods" connectable="0" parent="fileConfig" style="text;html=0;align=left;verticalAlign=top;fontColor=#FFFFFF;fontSize=12;fontFamily=Helvetica;spacingLeft=8;movable=0;rotatable=0;" value="- Serialize(heroes: List&lt;Hero&gt;): string {static}&#xa;- Deserialize(heroesInfo: string): List&lt;Hero&gt;? {static}&#xa;- Save(filePath: string, json: string): void {static}&#xa;- Load(filePath: string): string {static}&#xa;+ SaveHeroes(filePath: string, heroes: List&lt;Hero&gt;): void {static}&#xa;+ LoadHeroes(filePath: string): List&lt;Hero&gt;? {static}" vertex="1">
-      <mxGeometry height="104" width="500" y="54" as="geometry" />
+    <mxCell id="fileConfigMethods" connectable="0" parent="fileConfig" style="text;html=0;align=left;verticalAlign=top;fontColor=#FFFFFF;fontSize=12;fontFamily=Helvetica;spacingLeft=8;movable=0;rotatable=0;" value="- Serialize(heroes: List&lt;Hero&gt;): string {static}&#xa;- Deserialize(heroesInfo: string): List&lt;Hero&gt;? {static}&#xa;- Save(filePath: string, json: string): void {static}&#xa;- Load(filePath: string): string {static}&#xa;+ SaveHeroes(filePath: string, heroes: List&lt;Hero&gt;): void {static}&#xa;+ LoadHeroes(filePath: string): List&lt;Hero&gt;? {static}&#xa;+ SaveToDirectory(directory: string, heroes: List&lt;Hero&gt;): void {static}&#xa;+ LoadFromDirectory(directory: string): List&lt;Hero&gt;? {static}" vertex="1">
+      <mxGeometry height="136" width="500" y="54" as="geometry" />
     </mxCell>
-    <mxCell id="gameGenerator" edge="1" parent="1" source="game" style="edgeStyle=orthogonalEdgeStyle;rounded=0;dashed=1;startArrow=none;startFill=0;endArrow=open;endFill=0;endSize=9;startSize=10;strokeColor=#91A4B7;strokeWidth=1.2;fontColor=#B4D4EF;fontFamily=Helvetica;fontSize=12;labelBackgroundColor=#121212;jumpStyle=arc;jumpSize=7;exitX=0.77777778;exitY=0;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" target="heroGenerator" value="«use»">
+    <mxCell id="gameGenerator" edge="1" parent="1" source="game" style="edgeStyle=orthogonalEdgeStyle;rounded=0;dashed=1;startArrow=none;startFill=0;endArrow=open;endFill=0;endSize=9;startSize=10;strokeColor=#91A4B7;strokeWidth=1.2;fontColor=#B4D4EF;fontFamily=Helvetica;fontSize=12;labelBackgroundColor=#121212;jumpStyle=arc;jumpSize=7;exitX=0.77777778;exitY=0;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.16;entryY=1;entryDx=0;entryDy=0;entryPerimeter=0;" target="heroGenerator" value="«use»">
       <mxGeometry relative="1" as="geometry">
-        <mxPoint y="-12" as="offset" x="28" />
-      <Array as="points"><mxPoint x="375" y="81" /></Array></mxGeometry>
+        <mxPoint y="-10" as="offset" x="28" />
+      <Array as="points"><mxPoint x="375" y="210" /><mxPoint x="630" y="210" /></Array></mxGeometry>
     </mxCell>
-    <mxCell id="generatorFileConfig" edge="1" parent="1" source="heroGenerator" style="edgeStyle=orthogonalEdgeStyle;rounded=0;dashed=1;startArrow=none;startFill=0;endArrow=open;endFill=0;endSize=9;startSize=10;strokeColor=#91A4B7;strokeWidth=1.2;fontColor=#B4D4EF;fontFamily=Helvetica;fontSize=12;labelBackgroundColor=#121212;jumpStyle=arc;jumpSize=7;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.35185185;entryDx=0;entryDy=0;entryPerimeter=0;" target="fileConfig" value="«use»">
+    <mxCell id="generatorFileConfig" edge="1" parent="1" source="heroGenerator" style="edgeStyle=orthogonalEdgeStyle;rounded=0;dashed=1;startArrow=none;startFill=0;endArrow=open;endFill=0;endSize=9;startSize=10;strokeColor=#91A4B7;strokeWidth=1.2;fontColor=#B4D4EF;fontFamily=Helvetica;fontSize=12;labelBackgroundColor=#121212;jumpStyle=arc;jumpSize=7;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.38659794;entryDx=0;entryDy=0;entryPerimeter=0;" target="fileConfig" value="«use»">
       <mxGeometry relative="1" as="geometry">
         <mxPoint y="-12" as="offset" />
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="launchOptions" parent="1" style="swimlane;fontStyle=1;startSize=32;swimlaneFillColor=#141414;strokeColor=#657786;fontColor=#B4D4EF;rounded=0;fillColor=#1C242E;fontSize=13;fontFamily=Helvetica;html=0;" value="LaunchOptions" vertex="1">
+      <mxGeometry height="158" width="290" x="60" y="24" as="geometry" />
+    </mxCell>
+    <mxCell id="launchOptionsFields" connectable="0" parent="launchOptions" style="text;html=0;align=left;verticalAlign=top;fontColor=#FFFFFF;fontSize=12;fontFamily=Helvetica;spacingLeft=8;movable=0;rotatable=0;" value="+ HeroCount: int = 10 { get; private set; }&#xa;+ InputDir: string? { get; private set; }&#xa;+ OutputDir: string? { get; private set; }" vertex="1">
+      <mxGeometry height="62" width="290" y="40" as="geometry" />
+    </mxCell>
+    <mxCell id="launchOptionsDivider" connectable="0" parent="launchOptions" style="shape=line;strokeColor=#46515C;strokeWidth=1;movable=0;resizable=0;" vertex="1">
+      <mxGeometry height="1" width="290" y="105" as="geometry" />
+    </mxCell>
+    <mxCell id="launchOptionsMethods" connectable="0" parent="launchOptions" style="text;html=0;align=left;verticalAlign=top;fontColor=#FFFFFF;fontSize=12;fontFamily=Helvetica;spacingLeft=8;movable=0;rotatable=0;" value="+ Parse(args: string[]): LaunchOptions? {static}" vertex="1">
+      <mxGeometry height="40" width="290" y="116" as="geometry" />
+    </mxCell>
+    <mxCell id="programLaunchOptions" edge="1" parent="1" source="program" style="edgeStyle=orthogonalEdgeStyle;rounded=0;dashed=1;startArrow=none;startFill=0;endArrow=open;endFill=0;endSize=9;startSize=10;strokeColor=#91A4B7;strokeWidth=1.2;fontColor=#B4D4EF;fontFamily=Helvetica;fontSize=12;labelBackgroundColor=#121212;jumpStyle=arc;jumpSize=7;exitX=0.5;exitY=0;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;entryPerimeter=0;" target="launchOptions" value="«use»">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint y="0" as="offset" x="28" />
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="gameLaunchOptions" edge="1" parent="1" source="game" style="edgeStyle=orthogonalEdgeStyle;rounded=0;dashed=1;startArrow=none;startFill=0;endArrow=open;endFill=0;endSize=9;startSize=10;strokeColor=#91A4B7;strokeWidth=1.2;fontColor=#B4D4EF;fontFamily=Helvetica;fontSize=12;labelBackgroundColor=#121212;jumpStyle=arc;jumpSize=7;exitX=0;exitY=0.24193548;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.47468354;entryDx=0;entryDy=0;entryPerimeter=0;" target="launchOptions" value="«use»">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint y="0" as="offset" x="0" />
+      <Array as="points"><mxPoint x="26" y="405" /><mxPoint x="26" y="99" /></Array></mxGeometry>
+    </mxCell>
+    <mxCell id="generatorLaunchOptions" edge="1" parent="1" source="heroGenerator" style="edgeStyle=orthogonalEdgeStyle;rounded=0;dashed=1;startArrow=none;startFill=0;endArrow=open;endFill=0;endSize=9;startSize=10;strokeColor=#91A4B7;strokeWidth=1.2;fontColor=#B4D4EF;fontFamily=Helvetica;fontSize=12;labelBackgroundColor=#121212;jumpStyle=arc;jumpSize=7;exitX=0;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=1;entryY=0.47468354;entryDx=0;entryDy=0;entryPerimeter=0;" target="launchOptions" value="«use»">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint y="-12" as="offset" x="0" />
       </mxGeometry>
     </mxCell>
   </root>

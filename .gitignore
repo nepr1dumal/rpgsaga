@@ -486,5 +486,6 @@ $RECYCLE.BIN/
 # Vim temporary swap files
 *.swp
 
-# Generated game data
+# RPGSaga generated files
 heroes.json
+saves/
