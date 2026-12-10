@@ -3,52 +3,42 @@ using Serilog;
 
 class HeroGenerator
 {
-    public static (List<Hero>, Dictionary<Hero, HeroStatistic>) Generate()
+    public static (List<Hero>, Dictionary<Hero, HeroStatistic>)
+    Generate(LaunchOptions options)
     {
-        if (!File.Exists("heroes.json") || string.IsNullOrWhiteSpace(File.ReadAllText("heroes.json")))
+        List<Hero> heroes;
+
+        if (options.InputDir != null)
         {
-            List<Hero>? listHeroes = NewHeroes();
-            FileConfig.SaveHeroes("heroes.json", listHeroes);
-            return (listHeroes, listHeroes.ToDictionary(hero => hero, hero => new HeroStatistic()));
+            heroes = FileConfig.LoadFromDirectory(options.InputDir)
+                ?? throw new InvalidOperationException("Не удалось загрузить героев!");
+
+            if (heroes.Count == 0)
+            {
+                throw new InvalidOperationException("Список героев пуст!");
+            }
+
+            Log.Information("Загружено {HeroCount} героев", heroes.Count);
+        }
+        else if (options.ManualMode)
+        {
+            heroes = NewHeroes();
         }
         else
         {
-            Console.WriteLine("Найден список прошлых героев. Загрузить его? Y/N");
-            while (true)
-            {
-                switch (Console.ReadKey(true).Key)
-                {
-                    case ConsoleKey.Y:
-                        {
-                            List<Hero>? listHeroes = FileConfig.LoadHeroes("heroes.json");
-                            if (listHeroes != null && listHeroes.Count > 0)
-                            {
-                                Log.Information("Успешно загружено {HeroCount} героев", listHeroes.Count);
-                                return (listHeroes, listHeroes.ToDictionary(hero => hero, hero => new HeroStatistic()));
-                            }
-                            else
-                            {
+            heroes = GenerateRandomHeroes(options.HeroCount);
 
-                                Log.Warning("Ошибка загрузки, создание начато с начала!");
-                                listHeroes = NewHeroes();
-                                FileConfig.SaveHeroes("heroes.json", listHeroes);
-                                return (listHeroes, listHeroes.ToDictionary(hero => hero, hero => new HeroStatistic()));
-                            }
-                        }
-                    case ConsoleKey.N:
-                        {
-                            List<Hero> listHeroes = NewHeroes();
-                            FileConfig.SaveHeroes("heroes.json", listHeroes);
-                            return (listHeroes, listHeroes.ToDictionary(hero => hero, hero => new HeroStatistic()));
-                        }
-                    default:
-                        {
-                            Console.WriteLine("Неверная команда!");
-                            break;
-                        }
-                }
-            }
+            Log.Information("Создано {HeroCount} героев", heroes.Count);
         }
+
+        if (options.OutputDir != null)
+        {
+            FileConfig.SaveToDirectory(options.OutputDir, heroes);
+        }
+
+        return (heroes, heroes.ToDictionary(
+            hero => hero,
+            hero => new HeroStatistic()));
     }
 
     private static List<Hero> NewHeroes()
@@ -168,5 +158,43 @@ class HeroGenerator
             throw new ArgumentException("Защита должна быть дробным числом!");
         }
         return (name, hp, damage, defencePoint);
+    }
+
+    private static List<Hero> GenerateRandomHeroes(int heroCount)
+    {
+        List<Hero> heroes = new();
+        Random random = Random.Shared;
+
+        for (int i = 1; i <= heroCount; i++)
+        {
+            Hero hero = random.Next(3) switch
+            {
+                0 => new Knight(
+                    $"Knight_{i}",
+                    random.Next(130, 151),
+                    random.Next(23, 31),
+                    0.2),
+
+                1 => new Archer(
+                    $"Archer_{i}",
+                    random.Next(100, 121),
+                    random.Next(8, 12),
+                    0.1,
+                    0.15),
+
+                _ => new Wizard(
+                    $"Wizard_{i}",
+                    random.Next(90, 111),
+                    random.Next(13, 18),
+                    0.05,
+                    100)
+            };
+
+            heroes.Add(hero);
+
+            Log.Information("Создан герой {@Hero}", hero);
+        }
+
+        return heroes;
     }
 }

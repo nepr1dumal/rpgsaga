@@ -15,10 +15,11 @@ class Game
 
     public List<Hero> HeroesAvailable { get; private set; } = new List<Hero>();
     public Dictionary<Hero, HeroStatistic> Statistics { get; private set; } = new();
-    public void Run()
+    public void Run(LaunchOptions? options = null)
     {
         Log.Information("Запуск RPGSAGA!");
-        (HeroesAvailable, Statistics) = HeroGenerator.Generate();
+        options ??= new LaunchOptions();
+        (HeroesAvailable, Statistics) = HeroGenerator.Generate(options);
         Log.Information("Участники турнира: {@Heroes}", HeroesAvailable);
         int number = 1;
         while (HeroesAvailable.Count > 1)

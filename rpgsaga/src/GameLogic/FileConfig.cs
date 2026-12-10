@@ -30,9 +30,9 @@ static class FileConfig
         Log.Information("Данные сохранены в файл {FilePath}", filePath);
     }
 
-    private static string Load(string filePath) 
+    private static string Load(string filePath)
     {
-        string load =  File.ReadAllText(filePath);
+        string load = File.ReadAllText(filePath);
         Log.Information("Данные загружен из {FilePath}", filePath);
         return load;
     }
@@ -43,4 +43,20 @@ static class FileConfig
     }
 
     public static List<Hero>? LoadHeroes(string filePath) => Deserialize(Load(filePath));
+
+    public static void SaveToDirectory(string directory, List<Hero> heroes)
+    {
+        Directory.CreateDirectory(directory);
+
+        string path = Path.Combine(directory, "heroes.json");
+
+        SaveHeroes(path, heroes);
+    }
+
+    public static List<Hero>? LoadFromDirectory(string directory)
+    {
+        string path = Path.Combine(directory, "heroes.json");
+
+        return LoadHeroes(path);
+    }
 }
